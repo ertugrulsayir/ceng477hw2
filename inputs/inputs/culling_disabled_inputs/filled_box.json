@@ -1,0 +1,131 @@
+{
+  "backgroundColor": [255, 255, 255],
+  "culling_enabled": false,
+  "cameras": [
+    {
+      "id": 1,
+      "type": "perspective",
+      "position": [-10, -40, -26],
+      "gaze": [1, 1, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_1.ppm"
+    },
+    {
+      "id": 2,
+      "type": "perspective",
+      "position": [-20, -28, -23],
+      "gaze": [1, 0.5, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_2.ppm"
+    },
+    {
+      "id": 3,
+      "type": "perspective",
+      "position": [-15, -2, -23],
+      "gaze": [1, -0.3, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_3.ppm"
+    },
+    {
+      "id": 4,
+      "type": "perspective",
+      "position": [9, 5, 0],
+      "gaze": [0.1, -0.3, -0.5],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_4.ppm"
+    },
+    {
+      "id": 5,
+      "type": "perspective",
+      "position": [40, 0, -10],
+      "gaze": [-0.5, -0.3, -0.3],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_5.ppm"
+    },
+    {
+      "id": 6,
+      "type": "perspective",
+      "position": [45, -5, -23],
+      "gaze": [-1, -0.3, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_6.ppm"
+    },
+    {
+      "id": 7,
+      "type": "perspective",
+      "position": [50, -28, -23],
+      "gaze": [-1, 0.5, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_7.ppm"
+    },
+    {
+      "id": 8,
+      "type": "perspective",
+      "position": [40, -40, -26],
+      "gaze": [-1, 1, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_8.ppm"
+    },
+    {
+      "id": 9,
+      "type": "perspective",
+      "position": [0, 5, 0],
+      "gaze": [0.1, -0.3, -0.5],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 700, "verRes": 700},
+      "outputName": "filled_box_example.ppm"
+    }
+  ],
+  "vertices": [
+    {"id": 1, "position": [1.0, 1.0, -1.0], "color": [100, 100, 100]},
+    {"id": 2, "position": [-1.0, 1.0, -1.0], "color": [255, 0, 0]},
+    {"id": 3, "position": [-1.0, 1.0, 1.0], "color": [0, 255, 0]},
+    {"id": 4, "position": [1.0, 1.0, 1.0], "color": [0, 0, 255]},
+    {"id": 5, "position": [1.0, -1.0, -1.0], "color": [0, 0, 255]},
+    {"id": 6, "position": [-1.0, -1.0, -1.0], "color": [0, 255, 0]},
+    {"id": 7, "position": [-1.0, -1.0, 1.0], "color": [255, 0, 0]},
+    {"id": 8, "position": [1.0, -1.0, 1.0], "color": [100, 100, 100]}
+  ],
+  "translations": [{"id": 1, "value": [0.0, 10.0, 0.0]}, {"id": 2, "value": [3.0, -3.0, -6.0]}],
+  "scalings": [{"id": 1, "value": [5.2, 5.2, 5.2]}],
+  "rotations": [
+    {"id": 1, "angle": 45, "axis": [0.0, 1.0, 0.0]},
+    {"id": 2, "angle": 60, "axis": [0.8, 0.6, 0.0]},
+    {"id": 3, "angle": 20, "axis": [1.0, 0.0, 0.0]}
+  ],
+  "meshes": [
+    {
+      "id": 1,
+      "triangles": [
+        [7, 8, 4],
+        [7, 4, 3],
+        [8, 5, 1],
+        [8, 1, 4],
+        [6, 3, 2],
+        [6, 7, 3],
+        [3, 4, 1],
+        [3, 1, 2],
+        [6, 2, 5],
+        [2, 1, 5],
+        [5, 8, 6],
+        [7, 6, 8]
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": 1,
+      "meshId": 1,
+      "type": "solid",
+      "transformations": [{"type": "rotation", "id": 1}, {"type": "translation", "id": 2}, {"type": "scaling", "id": 1}]
+    }
+  ]
+}

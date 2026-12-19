@@ -1,0 +1,221 @@
+{
+  "backgroundColor": [0, 51, 153],
+  "culling_enabled": true,
+  "cameras": [
+    {
+      "id": 1,
+      "type": "perspective",
+      "position": [0, 0, 150],
+      "gaze": [0, 0, -1],
+      "up": [0, 1, 0],
+      "imagePlane": {
+        "left": -1.5,
+        "right": 1.5,
+        "bottom": -1,
+        "top": 1,
+        "near": 2,
+        "far": 1000,
+        "horRes": 1500,
+        "verRes": 1000
+      },
+      "outputName": "flag_eu_alt_1.ppm"
+    }
+  ],
+  "vertices": [
+    {"id": 1, "position": [0, 5, 0], "color": [255, 204, 0]},
+    {"id": 2, "position": [-4.7552825815, 1.5450849719, 0], "color": [255, 204, 0]},
+    {"id": 3, "position": [-2.9389262615, -4.0450849719, 0], "color": [255, 204, 0]},
+    {"id": 4, "position": [2.9389262615, -4.0450849719, 0], "color": [255, 204, 0]},
+    {"id": 5, "position": [4.7552825815, 1.5450849719, 0], "color": [255, 204, 0]},
+    {"id": 6, "position": [-1.1225699414, 1.5450849719, 0], "color": [255, 204, 0]},
+    {"id": 7, "position": [-1.81635632, -0.5901699437, 0], "color": [255, 204, 0]},
+    {"id": 8, "position": [0, -1.9098300563, 0], "color": [255, 204, 0]},
+    {"id": 9, "position": [1.81635632, -0.5901699437, 0], "color": [255, 204, 0]},
+    {"id": 10, "position": [1.1225699414, 1.5450849719, 0], "color": [255, 204, 0]},
+    {"id": 11, "position": [0, 0, 0], "color": [255, 204, 0]},
+    {"id": 12, "position": [0, 0, -0.3], "color": [20, 20, 20]}
+  ],
+  "translations": [{"id": 1, "value": [0, 50, 0]}, {"id": 2, "value": [-0.039375, -0.046875, 0]}],
+  "scalings": [{"id": 1, "value": [1.875, 1.875, 1.875]}],
+  "rotations": [
+    {"id": 1, "angle": 330, "axis": [0, 0, 1]},
+    {"id": 2, "angle": 30, "axis": [0, 0, 1]},
+    {"id": 3, "angle": 300, "axis": [0, 0, 1]},
+    {"id": 4, "angle": 60, "axis": [0, 0, 1]},
+    {"id": 5, "angle": 270, "axis": [0, 0, 1]},
+    {"id": 6, "angle": 90, "axis": [0, 0, 1]},
+    {"id": 7, "angle": 240, "axis": [0, 0, 1]},
+    {"id": 8, "angle": 120, "axis": [0, 0, 1]},
+    {"id": 9, "angle": 210, "axis": [0, 0, 1]},
+    {"id": 10, "angle": 150, "axis": [0, 0, 1]},
+    {"id": 11, "angle": 180, "axis": [0, 0, 1]}
+  ],
+  "meshes": [
+    {
+      "id": 1,
+      "triangles": [
+        [1, 6, 10],
+        [2, 7, 6],
+        [3, 8, 7],
+        [4, 9, 8],
+        [5, 10, 9],
+        [11, 10, 6],
+        [11, 9, 10],
+        [11, 8, 9],
+        [11, 7, 8],
+        [11, 6, 7],
+        [1, 10, 12],
+        [1, 12, 6],
+        [5, 12, 10],
+        [5, 9, 12],
+        [4, 12, 9],
+        [4, 8, 12],
+        [3, 12, 8],
+        [3, 7, 12],
+        [2, 12, 7],
+        [2, 6, 12],
+        [1, 12, 6]
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": 1,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [{"type": "scaling", "id": 1}, {"type": "translation", "id": 1}, {"type": "translation", "id": 2}]
+    },
+    {
+      "id": 2,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 1},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 2},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 3,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 3},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 4},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 4,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 5},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 6},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 5,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 7},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 8},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 6,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 9},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 10},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 7,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 11},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 11},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 8,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 10},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 9},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 9,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 8},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 7},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 10,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 6},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 5},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 11,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 4},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 3},
+        {"type": "translation", "id": 2}
+      ]
+    },
+    {
+      "id": 12,
+      "meshId": 1,
+      "type": "wireframe",
+      "transformations": [
+        {"type": "scaling", "id": 1},
+        {"type": "rotation", "id": 2},
+        {"type": "translation", "id": 1},
+        {"type": "rotation", "id": 1},
+        {"type": "translation", "id": 2}
+      ]
+    }
+  ]
+}

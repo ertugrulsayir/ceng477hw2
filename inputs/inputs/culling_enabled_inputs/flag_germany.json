@@ -1,0 +1,97 @@
+{
+  "backgroundColor": [255, 255, 255],
+  "culling_enabled": true,
+  "cameras": [
+    {
+      "id": 1,
+      "type": "perspective",
+      "position": [0, 0, 60],
+      "gaze": [0, 0.2, -1],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 1000, "verRes": 1000},
+      "outputName": "flag_germany_1.ppm"
+    },
+    {
+      "id": 2,
+      "type": "perspective",
+      "position": [0, -10, 45],
+      "gaze": [0, 0.25, -0.7],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 1000, "verRes": 1000},
+      "outputName": "flag_germany_2.ppm"
+    },
+    {
+      "id": 3,
+      "type": "perspective",
+      "position": [0, -25, 30],
+      "gaze": [0, 0.35, -0.5],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 1000, "verRes": 1000},
+      "outputName": "flag_germany_3.ppm"
+    },
+    {
+      "id": 4,
+      "type": "perspective",
+      "position": [0, -35, 10],
+      "gaze": [0, 0.4, -0.2],
+      "up": [0, 1, 0],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 1000, "verRes": 1000},
+      "outputName": "flag_germany_4.ppm"
+    },
+    {
+      "id": 5,
+      "type": "perspective",
+      "position": [0, -37.5, -9],
+      "gaze": [0, 1, 0],
+      "up": [0, 0, 1],
+      "imagePlane": {"left": -1, "right": 1, "bottom": -1, "top": 1, "near": 2, "far": 1000, "horRes": 1000, "verRes": 1000},
+      "outputName": "flag_germany_5.ppm"
+    }
+  ],
+  "vertices": [
+    {"id": 1, "position": [-14.990625, 0, 0.009375], "color": [0, 0, 0]},
+    {"id": 2, "position": [-14.990625, 0, -5.990625], "color": [0, 0, 0]},
+    {"id": 3, "position": [0.009375, 6, -2.990625], "color": [150, 100, 0]},
+    {"id": 4, "position": [15.009375, 0, -5.990625], "color": [0, 0, 0]},
+    {"id": 5, "position": [15.009375, 0, 0.009375], "color": [0, 0, 0]},
+    {"id": 6, "position": [-14.990625, 0, 0.009375], "color": [221, 0, 0]},
+    {"id": 7, "position": [-14.990625, 0, -5.990625], "color": [221, 0, 0]},
+    {"id": 8, "position": [0.009375, 6, -2.990625], "color": [0, 255, 150]},
+    {"id": 9, "position": [15.009375, 0, -5.990625], "color": [221, 0, 0]},
+    {"id": 10, "position": [15.009375, 0, 0.009375], "color": [221, 0, 0]},
+    {"id": 11, "position": [-14.990625, 0, 0.009375], "color": [255, 206, 0]},
+    {"id": 12, "position": [-14.990625, 0, -5.990625], "color": [255, 206, 0]},
+    {"id": 13, "position": [0.009375, 6, -2.990625], "color": [0, 0, 255]},
+    {"id": 14, "position": [15.009375, 0, -5.990625], "color": [255, 206, 0]},
+    {"id": 15, "position": [15.009375, 0, 0.009375], "color": [255, 206, 0]}
+  ],
+  "translations": [{"id": 1, "value": [0, 0, -3]}],
+  "scalings": [{"id": 1, "value": [1, 0.5, 1]}, {"id": 2, "value": [1, 2, 1]}],
+  "rotations": [],
+  "meshes": [
+    {"id": 1, "triangles": [[14, 15, 11], [11, 12, 14], [11, 13, 12], [12, 13, 14], [14, 13, 15], [15, 13, 11]]},
+    {"id": 2, "triangles": [[9, 10, 6], [6, 7, 9], [6, 8, 7], [7, 8, 9], [9, 8, 10], [10, 8, 6]]},
+    {"id": 3, "triangles": [[4, 5, 1], [1, 2, 4], [1, 3, 2], [2, 3, 4], [4, 3, 5], [5, 3, 1]]}
+  ],
+  "instances": [
+    {
+      "id": 1,
+      "meshId": 1,
+      "type": "solid",
+      "transformations": [
+        {"type": "translation", "id": 1},
+        {"type": "translation", "id": 1},
+        {"type": "translation", "id": 1},
+        {"type": "translation", "id": 1},
+        {"type": "scaling", "id": 2}
+      ]
+    },
+    {
+      "id": 2,
+      "meshId": 2,
+      "type": "solid",
+      "transformations": [{"type": "translation", "id": 1}, {"type": "translation", "id": 1}]
+    },
+    {"id": 3, "meshId": 3, "type": "solid", "transformations": [{"type": "scaling", "id": 1}]}
+  ]
+}
