@@ -4,6 +4,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <fstream>
+#include <memory>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -13,6 +14,9 @@
 
 class JsonValue
 {
+    using ObjectFields = std::unordered_map<std::string, JsonValue>;
+    std::shared_ptr<const ObjectFields> objVal;
+
 public:
     enum Type
     {
@@ -29,14 +33,13 @@ public:
     double numVal;
     std::string strVal;
     std::vector<JsonValue> arrVal;
-    std::unordered_map<std::string, JsonValue> objVal;
 
     JsonValue() : type(Null), boolVal(false), numVal(0.0) {}
     explicit JsonValue(bool b) : type(Bool), boolVal(b), numVal(0.0) {}
     explicit JsonValue(double n) : type(Number), boolVal(false), numVal(n) {}
     explicit JsonValue(std::string s) : type(String), boolVal(false), numVal(0.0), strVal(std::move(s)) {}
     explicit JsonValue(std::vector<JsonValue> a) : type(Array), boolVal(false), numVal(0.0), arrVal(std::move(a)) {}
-    explicit JsonValue(std::unordered_map<std::string, JsonValue> o) : type(Object), boolVal(false), numVal(0.0), objVal(std::move(o)) {}
+    explicit JsonValue(ObjectFields o);
 
     bool asBool() const
     {
@@ -71,15 +74,7 @@ public:
         return arrVal;
     }
 
-    const JsonValue &operator[](const std::string &key) const
-    {
-        if (type != Object)
-            throw std::runtime_error("JSON: expected object for key '" + key + "'");
-        auto it = objVal.find(key);
-        if (it == objVal.end())
-            throw std::runtime_error("JSON: missing key '" + key + "'");
-        return it->second;
-    }
+    const JsonValue &operator[](const std::string &key) const;
 
     const JsonValue &operator[](size_t index) const
     {
@@ -88,11 +83,26 @@ public:
         return arrVal[index];
     }
 
-    bool hasKey(const std::string &key) const
-    {
-        return type == Object && objVal.find(key) != objVal.end();
-    }
+    bool hasKey(const std::string &key) const;
 };
+
+inline JsonValue::JsonValue(ObjectFields o)
+    : objVal(std::make_shared<ObjectFields>(std::move(o))), type(Object), boolVal(false), numVal(0.0) {}
+
+inline const JsonValue &JsonValue::operator[](const std::string &key) const
+{
+    if (type != Object)
+        throw std::runtime_error("JSON: expected object for key '" + key + "'");
+    auto it = objVal->find(key);
+    if (it == objVal->end())
+        throw std::runtime_error("JSON: missing key '" + key + "'");
+    return it->second;
+}
+
+inline bool JsonValue::hasKey(const std::string &key) const
+{
+    return type == Object && objVal->find(key) != objVal->end();
+}
 
 class JsonParser
 {
