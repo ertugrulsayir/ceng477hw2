@@ -1,14 +1,39 @@
 from pathlib import Path
 import subprocess
 import sys
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
+
+
+def save_png(ppm_path):
+    png_path = ppm_path.with_suffix(".png")
+    try:
+        img = Image.open(ppm_path)
+    except UnidentifiedImageError:
+        # Pillow versions before 9.2 cannot read the rasterizer's ASCII PPM.
+        with ppm_path.open("rb") as ppm:
+            tokens = (token for line in ppm for token in line.split(b"#", 1)[0].split())
+            if next(tokens, None) != b"P3":
+                raise
+            try:
+                width, height, max_value = (int(next(tokens, b"")) for _ in range(3))
+                if width <= 0 or height <= 0 or max_value != 255:
+                    raise ValueError("invalid P3 header")
+                pixels = bytes(map(int, tokens))
+                if len(pixels) != width * height * 3:
+                    raise ValueError("incorrect P3 pixel count")
+            except ValueError as error:
+                raise ValueError(f"{ppm_path}: {error}") from error
+        img = Image.frombytes("RGB", (width, height), pixels)
+
+    with img:
+        img.save(png_path)
 
 
 def main():
     rasterizer_dir = Path(__file__).resolve().parent
-    exe_path = rasterizer_dir / "rasterizer.exe"
+    exe_path = rasterizer_dir / ("rasterizer.exe" if sys.platform == "win32" else "rasterizer")
     if not exe_path.exists():
-        print(f"Hata: {exe_path} bulunamadi. Once rasterizer.exe'yi derleyin.")
+        print(f"Hata: {exe_path} bulunamadi. Once rasterizer'i derleyin.")
         sys.exit(1)
 
     inputs_root = rasterizer_dir.parent / "inputs" / "inputs"
@@ -45,9 +70,7 @@ def main():
     print(f"\nToplam {len(ppm_files)} PPM dosyasi PNG'ye cevriliyor...")
 
     for idx, ppm_path in enumerate(ppm_files, start=1):
-        png_path = ppm_path.with_suffix(".png")
-        with Image.open(ppm_path) as img:
-            img.save(png_path)
+        save_png(ppm_path)
         if idx % 20 == 0 or idx == len(ppm_files):
             print(f"  [{idx}/{len(ppm_files)}] cevrildi.")
 
